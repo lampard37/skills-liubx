@@ -1,0 +1,39 @@
+{
+  "bench_version": "1.0.0",
+  "gate_version": "1.1.0",
+  "python": "3.13.12",
+  "repeat": 3,
+  "thresholds": {
+    "max_median_seconds_at_1mb": 2.0,
+    "max_peak_mem_mb_at_1mb": 120.0
+  },
+  "results": [
+    {
+      "size_kb": 10,
+      "actual_bytes": 29860,
+      "peak_mem_mb": 0.153,
+      "runs": 3,
+      "median_s": 0.000723,
+      "min_s": 0.000619,
+      "max_s": 0.000798
+    },
+    {
+      "size_kb": 100,
+      "actual_bytes": 306340,
+      "peak_mem_mb": 1.565,
+      "runs": 3,
+      "median_s": 0.004659,
+      "min_s": 0.004561,
+      "max_s": 0.004793
+    },
+    {
+      "size_kb": 1024,
+      "actual_bytes": 3144868,
+      "peak_mem_mb": 16.057,
+      "runs": 3,
+      "median_s": 0.053284,
+      "min_s": 0.048058,
+      "max_s": 0.055931
+    }
+  ]
+}

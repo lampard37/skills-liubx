@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "可执行测试用例结构化中间表示",
+  "description": "可选能力：由测试点大纲派生的结构化用例，用于对接测试管理/执行工具。默认仍只输出 XMind Markdown 大纲，仅在用户要求结构化/Excel/导入工具时生成。",
+  "type": "object",
+  "required": ["suite", "cases"],
+  "properties": {
+    "suite": {
+      "type": "object",
+      "required": ["name", "source", "version"],
+      "properties": {
+        "name": { "type": "string", "description": "用例集名称，对应 L0 根节点" },
+        "source": { "type": "string", "description": "需求来源（文件/版本）" },
+        "version": { "type": "string", "description": "用例集版本" }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "module", "type", "priority", "precondition", "steps", "expected", "requirementId", "smoke"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^TC-[A-Z0-9]+-\\d{3}(@v\\d+)?$", "description": "用例ID，对应 L2 标题前缀" },
+          "title": { "type": "string", "description": "场景标题" },
+          "module": { "type": "string", "description": "所属 L1 模块" },
+          "type": { "type": "string", "enum": ["正向", "反向", "边界", "等价", "场景", "状态", "组合", "安全", "兼容", "性能", "接口", "回归"] },
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2", "P3", "P4"] },
+          "risk": { "type": "string", "enum": ["R0", "R1", "R2", "R3"] },
+          "precondition": { "type": "array", "items": { "type": "string" }, "description": "前置条件；无特殊前置为空数组" },
+          "steps": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "expected": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "可判定预期条件" },
+          "requirementId": { "type": "string", "description": "追踪的需求条目ID，对应 requirement_map.md" },
+          "smoke": { "type": "boolean", "description": "是否冒烟子集（P0）" },
+          "tags": { "type": "array", "items": { "type": "string" }, "description": "变更标识等：新增/修改/删除/未变更·继承/缺陷回归" }
+        }
+      }
+    }
+  }
+}

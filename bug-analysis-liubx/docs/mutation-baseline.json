@@ -1,0 +1,95 @@
+{
+  "mutation_version": "1.0.0",
+  "gate_version": "1.1.0",
+  "threshold": 0.8,
+  "killed": 12,
+  "total": 12,
+  "kill_rate": 1.0,
+  "survivors": [],
+  "results": [
+    {
+      "id": "M01",
+      "desc": "手机号 PII 正则失效",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M02",
+      "desc": "E1 锚点校验被绕过（伪 E1 可过）",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M03",
+      "desc": "SEV 上界放宽到 SEV4",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M04",
+      "desc": "PRI 上界放宽到 P4",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M05",
+      "desc": "复现步骤判定阈值 1 -> 2",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M06",
+      "desc": "回归三级少一级（去抽测）",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M07",
+      "desc": "推测词表去『疑似』",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M08",
+      "desc": "find_section 精确匹配优先被关",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M09",
+      "desc": "代码块内 ## 标题忽略被关",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M10",
+      "desc": "门禁失败不再阻断（exit 1 -> 0）",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M11",
+      "desc": "外层围栏剥离被关",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    },
+    {
+      "id": "M12",
+      "desc": "沉淀资产责任人校验被关",
+      "status": "KILLED",
+      "detail": "",
+      "suite_tail": ""
+    }
+  ]
+}

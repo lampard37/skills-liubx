@@ -1,0 +1,7 @@
+{
+  "sev": "SEV1",
+  "pri": "P0",
+  "evidence_level": "E1",
+  "root_category": "编码逻辑",
+  "gate_verdict": "PASS"
+}

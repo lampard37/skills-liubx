@@ -1,0 +1,34 @@
+name: validate_report tests
+
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+      - '.github/workflows/test.yml'
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'tests/**'
+  workflow_dispatch:
+
+jobs:
+  unit-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Run unit tests (stdlib only)
+        run: python3 -m unittest discover -s tests -v
+      - name: Gate self-check on sample report
+        run: python3 scripts/validate_report.py assets/examples/customer-service-sample-report.md
+      - name: Consistency check
+        run: python3 scripts/check_consistency.py
+      - name: Goldenset analysis-correctness check
+        run: python3 scripts/check_goldenset.py
+      - name: Performance regression check
+        run: python3 scripts/bench_gate.py --repeat 2 --check docs/perf-baseline.json
+      - name: Mutation regression check
+        run: python3 scripts/mutation_test.py --check docs/mutation-baseline.json

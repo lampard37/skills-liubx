@@ -1,0 +1,14 @@
+2024-06-15 14:32:01.123 INFO  [channel-callback-service] WhatsAppCallbackController - Received channel callback, conversationId=CS***123, messageId=WA202406151432001, msgStatus=DELIVERED
+2024-06-15 14:32:01.125 INFO  [channel-callback-service] WhatsAppCallbackController - Callback signature verified, conversationId=CS***123
+2024-06-15 14:32:01.130 INFO  [channel-callback-service] MessageNotifyService - Sending MQ message, topic=conversation.message.received, bizId=CS***123
+2024-06-15 14:32:01.135 INFO  [channel-callback-service] MessageNotifyService - MQ message sent successfully, messageId=msg-abc-001
+
+2024-06-15 14:32:01.200 INFO  [mq-consumer] ConversationEventConsumer - Consuming message, topic=conversation.message.received, bizId=CS***123, messageId=msg-abc-001
+2024-06-15 14:32:01.205 ERROR [mq-consumer] ConversationEventConsumer - Failed to update conversation status, conversationId=CS***123, error=Connection timeout to conversation-service
+2024-06-15 14:32:01.206 WARN  [mq-consumer] ConversationEventConsumer - Message will be retried, retryCount=1, maxRetry=3
+
+2024-06-15 14:32:06.210 INFO  [mq-consumer] ConversationEventConsumer - Retry consuming message, bizId=CS***123, retryCount=2
+2024-06-15 14:32:06.215 ERROR [conversation-service] ConversationUpdateService - update status failed, conversationId=CS***123, fromStatus=QUEUEING(4), toStatus=ACCEPTED(2), traceId=abc123, error=OptimisticLockException: version conflict
+2024-06-15 14:32:06.216 ERROR [mq-consumer] ConversationEventConsumer - Consume failed after retry, conversationId=CS***123, traceId=abc123
+
+2024-06-15 14:32:10.001 INFO  [conversation-service] ConversationQueryController - Query conversation detail, conversationId=CS***123, currentStatus=QUEUEING(4), channel=whatsapp
